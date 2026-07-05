@@ -428,7 +428,7 @@ Group: FrontendDevelopersGroup
 
 ---
 
-## Backend Developer Role
+### Backend Developer Role
 
 Responsibilities
 
@@ -438,22 +438,22 @@ Responsibilities
 * View CloudWatch logs
 * Limited EC2 access
 
-###  IAM access is setup for Backend Developers
+### IAM access is setup for Backend Developers
 
-Role Name: BackEndDeveloperRole
-Permissions (Policy):BackEndDeveloperPolicy
-     EC2 Intance: for deploy or maintaining the backend application,
-     RDS (read/write): to interact with the application database via API
-     S3 ReadOnlyAccess: To upload their code and deploy
-    "logs:GetLogEvents"
-     Limited EC2 describe permissions : read instance information when needed.
-     CloudWatch : To access application logs and metrics
-Description:
-  This role enable backend developers to interact with S3 bucket to
-  deploy Application backend code, interact with RDS database via the
-  Application logic, and to get minimal ccess to AWS EC2 instance if
-  needed.
-Group: BackEndDevelopersGroup
+  Role Name: BackEndDeveloperRole
+  Permissions (Policy):BackEndDeveloperPolicy
+       EC2 Intance: for deploy or maintaining the backend application,
+       RDS (read/write): to interact with the application database via API
+       S3 ReadOnlyAccess: To upload their code and deploy
+      "logs:GetLogEvents"
+       Limited EC2 describe permissions : read instance information when needed.
+       CloudWatch : To access application logs and metrics
+  Description:
+    This role enable backend developers to interact with S3 bucket to
+    deploy Application backend code, interact with RDS database via the
+    Application logic, and to get minimal ccess to AWS EC2 instance if
+    needed.
+  Group: BackEndDevelopersGroup
 ---
 ### Create BackEndDeveloperPolicy Policy
 
