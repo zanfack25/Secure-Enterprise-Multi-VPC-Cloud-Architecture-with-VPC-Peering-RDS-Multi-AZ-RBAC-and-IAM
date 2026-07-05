@@ -340,6 +340,24 @@ Implemented:
 * Secure outbound traffic
 * No inbound Internet exposure
 
+
+WebServer Instance Networking: 
+
+### Instance Networking 
+
+<img width="1361" height="1018" alt="image" src="https://github.com/user-attachments/assets/824ca9b5-e8d4-4af6-8bbf-7a4e8f167ee5" />
+
+### testing the Web Server welcome page : Welcome page : http://15.223.192.218/
+
+<img width="743" height="1053" alt="image" src="https://github.com/user-attachments/assets/71915391-415f-4ce0-96ac-f25a9d683297" />
+
+### Testing that the App Data are pulled from the RDS Database to populate the front-end 
+
+Employee data readed from the Database in the Data-VPC private subnet :http://15.223.192.218/roland.php? 
+
+<img width="782" height="1040" alt="image" src="https://github.com/user-attachments/assets/4e40a2ef-6dc4-4f43-a8ec-b01c2cbbc45c" />
+
+
 ---
 
 # IAM Security Model
@@ -356,11 +374,6 @@ The project implements enterprise Identity and Access Management using the Princ
 
 
 ## Configure Web Security Group for EC2 instance
-
-
-WebServer Instance Networking: 
-
-
 
 
 ---
@@ -380,6 +393,39 @@ Responsibilities
 
 No database or infrastructure administration permissions.
 
+### IAM access is setup for Frontend Developers.
+
+Role Name: FrontendDeveloperRole
+  Permissions (Policy):FrontendDeveloperPolicy
+       AmazonS3ReadOnlyAccess: To upload their code and deploy
+       Limited EC2 describe permissions : read instance information when needed.
+       AmazonCloudWatch: To view application logs and metrics
+  Description:
+  This role enable frontend developers to interact with S3 bucket to
+  deploy their code and to get minimal ccess to AWS EC2 instance if
+  needed.
+Group: FrontendDevelopersGroup
+
+### Create FrontendDeveloperPolicy Policy
+
+<img width="854" height="793" alt="image" src="https://github.com/user-attachments/assets/fe7bbf8b-1233-4001-97ba-e152aa0cf781" />
+
+### Create FrontendDeveloperRole and attach the FrontendDeveloperPolicy
+
+<img width="1353" height="793" alt="image" src="https://github.com/user-attachments/assets/9bfb1e73-e28d-41f1-88c5-93d9757e0583" />
+
+### Create a user Group FrontendDevelopersGroup and attach the FrontendDeveloperPolicy
+
+
+<img width="1101" height="874" alt="image" src="https://github.com/user-attachments/assets/8f507c50-7f5e-4d38-a2fe-d8410af87da4" />
+
+### Now Each FrontEnd developer could be added to the group and assume the role
+-- Create FrontEndUser and add the user to FrontendDevelopersGroup
+
+<img width="1133" height="799" alt="image" src="https://github.com/user-attachments/assets/e1d71833-a13d-4345-b620-e9d3b9857766" />
+
+
+
 ---
 
 ## Backend Developer Role
@@ -392,9 +438,41 @@ Responsibilities
 * View CloudWatch logs
 * Limited EC2 access
 
-No IAM administration permissions.
+###  IAM access is setup for Backend Developers
 
+Role Name: BackEndDeveloperRole
+Permissions (Policy):BackEndDeveloperPolicy
+     EC2 Intance: for deploy or maintaining the backend application,
+     RDS (read/write): to interact with the application database via API
+     S3 ReadOnlyAccess: To upload their code and deploy
+    "logs:GetLogEvents"
+     Limited EC2 describe permissions : read instance information when needed.
+     CloudWatch : To access application logs and metrics
+Description:
+  This role enable backend developers to interact with S3 bucket to
+  deploy Application backend code, interact with RDS database via the
+  Application logic, and to get minimal ccess to AWS EC2 instance if
+  needed.
+Group: BackEndDevelopersGroup
 ---
+### Create BackEndDeveloperPolicy Policy
+
+<img width="828" height="754" alt="image" src="https://github.com/user-attachments/assets/cd610a8f-0496-40df-baf8-f9d4ffd838c6" />
+
+### Create BackEndDeveloperRole and attach the BackEndDeveloperPolicy 
+
+<img width="1031" height="880" alt="image" src="https://github.com/user-attachments/assets/03505a6e-f004-4873-bba9-6ec79d3a7d15" />
+
+### Create a user Group BackEndDevelopersGroup and attach the BackEndDeveloperPolicy
+
+<img width="1062" height="880" alt="image" src="https://github.com/user-attachments/assets/e32cc4a2-6275-41d9-a9c7-1e69d393bb96" />
+
+### Now Each BackEnd developper could be added to the group and assume the role : Create BackEndUser and add the user to BackEndDevelopersGroup
+
+<img width="1183" height="880" alt="image" src="https://github.com/user-attachments/assets/c4dc3587-52cd-4ae8-906b-e1482de28c6f" />
+
+
+
 
 ## Cloud Architect Role
 
@@ -411,6 +489,46 @@ Responsibilities
 * Systems Manager administration
 
 This role provides administrative infrastructure capabilities while maintaining separation from application development teams.
+
+### IAM access setup for Cloud Architects
+
+Role Name: CloudArchitectRole
+Permissions (Policy):CloudArchitectPolicy
+   EC2 and RDS: to manage infrastructure compute and data resources
+   IAM : to assign, manage roles and policies related to infrastructure and
+deployments
+   CloudWatch: for monitoring resources and logs
+   CodeDeploy and CodeBuild: for designing the CI/CD pipeline
+   S3 : to create and remove bucket as need
+   VPC and Security Groups: to grant and revoke access to resources
+   Logs access
+   Systems Manager : to manage and access SSM Session
+Description:
+  This role enable Cloud Architect to manage infrastructure, database,
+  compute resources, manage IAM roles and security groups, CI/CD
+  pipeline and monitoring.
+Group: CloudArchitectsGroup
+
+### Create CloudArchitectPolicy Policy
+
+<img width="443" height="754" alt="image" src="https://github.com/user-attachments/assets/8219fb66-28de-46b4-8154-e6c48af12f99" />
+
+<img width="443" height="812" alt="image" src="https://github.com/user-attachments/assets/d57d608f-c3b8-4653-8d63-a1646faebe14" />
+
+### Create CloudArchitectRole and attach the CloudArchitectPolicy
+
+<img width="1269" height="884" alt="image" src="https://github.com/user-attachments/assets/13ee508c-ae3c-4909-91ad-d068830b6e7a" />
+
+
+### Create a user Group CloudArchitectsGroup and attach the CloudArchitectPolicy
+
+
+<img width="1188" height="884" alt="image" src="https://github.com/user-attachments/assets/339afd0d-d42e-4964-a130-f31be7a967fc" />
+
+### Now Each Cloud Architect could be added to the group and assume the role : Create CloudArchitectUser and add the user to CloudArchitectsGroup
+
+<img width="1152" height="884" alt="image" src="https://github.com/user-attachments/assets/95dccad1-f1b6-4957-bdc6-7a7ec9fdc40a" />
+
 
 ---
 
